@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project PAI - Physical AI Insight</title>
+    <meta name="description" content="디지털을 넘어 현실과 상호작용하는 체화된 인공지능, 피지컬 AI의 세계에 오신 것을 환영합니다.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #00f2fe;
+            --accent: #39ff14;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050a15;
+            color: #ffffff;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Google Translate UI Cleanup */
+        .goog-te-banner-frame.skiptranslate, .goog-logo-link { display: none !important; }
+        body { top: 0px !important; }
+        .goog-te-gadget { font-size: 0px; color: transparent !important; }
+        .goog-tooltip { display: none !important; }
+        .goog-tooltip:hover { display: none !important; }
+        .goog-text-highlight { background-color: transparent !important; border: none !important; box-shadow: none !important; }
+
+        /* SPA Layout Styles */
+        body.spa-mode section.page-section {
+            display: none !important;
+        }
+        body.spa-mode section.page-section.active-section {
+            display: block !important;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        body.spa-mode section#home.active-section {
+            display: flex !important;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active-nav {
+            color: var(--primary) !important;
+            font-weight: 700;
+        }
+
+        body.light-mode {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Light Mode Overrides */
+        body.light-mode .glass {
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        body.light-mode .text-gray-300,
+        body.light-mode .text-gray-400,
+        body.light-mode .text-gray-500,
+        body.light-mode .text-gray-600 {
+            color: #475569 !important;
+        }
+        
+        body.light-mode .text-white {
+            color: #0f172a !important;
+        }
+        
+        body.light-mode .hover\:text-white:hover {
+            color: #0f172a !important;
+        }
+        
+        body.light-mode .bg-dark\/50 {
+            background-color: rgba(15, 23, 42, 0.05) !important;
+        }
+        
+        body.light-mode .bg-dark\/30 {
+            background-color: rgba(15, 23, 42, 0.03) !important;
+        }
+        
+        body.light-mode .border-white\/20 {
+            border-color: rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        body.light-mode .hover\:bg-white\/10:hover,
+        body.light-mode .hover\:bg-white\/5:hover {
+            background-color: rgba(0, 0, 0, 0.05) !important;
+        }
+        
+        body.light-mode .hover\:border-white\/50:hover {
+            border-color: rgba(0, 0, 0, 0.3) !important;
+        }
+        
+        /* Preserve specifically dark-background sections in Light Mode */
+        body.light-mode #home h1,
+        body.light-mode #home p,
+        body.light-mode #showcase .group h3,
+        body.light-mode #showcase .group p {
+            color: #ffffff !important;
+        }
+        body.light-mode #home p.text-gray-400,
+        body.light-mode #showcase .group p.text-gray-300 {
+            color: #e2e8f0 !important;
+        }
+        body.light-mode #home .glass {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff !important;
+        }
+        body.light-mode #home .glass.hover\:bg-white\/5:hover {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .neo-glow {
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.1);
+        }
+
+        /* iframe video style */
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+        /* Modal solid background override */
+        #modal-overlay > div {
+            background: #0d1929 !important;
+            backdrop-filter: none !important;
+            border: 1px solid rgba(255,255,255,0.12) !important;
+        }
+        body.light-mode #modal-overlay > div {
+            background: #f0f4f8 !important;
+            border: 1px solid rgba(0,0,0,0.1) !important;
+            color: #0f172a !important;
+        }
+
+        /* YouTube thumbnail card */
+        .yt-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: background 0.2s, transform 0.2s;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .yt-card:hover { background: #1e2a42; transform: translateY(-2px); }
+        .yt-card-thumb { width: 80px; height: 52px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #333; }
+        .yt-card-play { width: 80px; height: 52px; border-radius: 8px; flex-shrink: 0; background: #ff0000; display: flex; align-items: center; justify-content: center; }
+        .yt-card-info { flex: 1; }
+        .yt-card-title { font-size: 0.85rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+        .yt-card-sub { font-size: 0.75rem; color: #94a3b8; }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050a15;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00d2ff',
+                        secondary: '#00f2fe',
+                        accent: '#39ff14',
+                        dark: '#050a15',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="dark overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass py-4 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold font-display gradient-text tracking-tighter">Project PAI</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="hover:text-primary transition-colors nav-link">Home</a>
+                <a href="#concept" class="hover:text-primary transition-colors nav-link">Concept</a>
+                <a href="#tech" class="hover:text-primary transition-colors nav-link">Tech Stack</a>
+                <a href="#showcase" class="hover:text-primary transition-colors nav-link">Showcase</a>
+                <a href="#trend" class="hover:text-primary transition-colors nav-link">Trend</a>
+
+                <!-- Language Selector -->
+                <div class="relative group">
+                    <button id="lang-dropdown-btn" class="p-2 px-4 rounded-full glass hover:bg-white/10 transition-all text-sm font-bold flex items-center">
+                        <svg class="w-4 h-4 mr-2 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>KO
+                    </button>
+                    <div class="absolute right-0 mt-2 w-36 glass rounded-xl shadow-lg hidden group-hover:block transition-all z-[100] border border-white/20">
+                        <ul class="py-2 text-sm text-gray-300">
+                            <li><button onclick="changeLanguage('ko', 'KO')" class="w-full text-left px-4 py-2 hover:bg-primary/20 hover:text-white transition-colors">한국어 (KO)</button></li>
+                            <li><button onclick="changeLanguage('en', 'EN')" class="w-full text-left px-4 py-2 hover:bg-primary/20 hover:text-white transition-colors">English (EN)</button></li>
+                            <li><button onclick="changeLanguage('ja', 'JA')" class="w-full text-left px-4 py-2 hover:bg-primary/20 hover:text-white transition-colors">日本語 (JA)</button></li>
+                            <li><button onclick="changeLanguage('zh-CN', 'CN')" class="w-full text-left px-4 py-2 hover:bg-primary/20 hover:text-white transition-colors">中文 (CN)</button></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button id="theme-toggle" class="p-2 rounded-full glass hover:bg-white/10 transition-all">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464l-.707-.707a1 1 0 00-1.414 1.414l.707.707a1 1 0 001.414-1.414zm2.12 10.607a1 1 0 010-1.414l.707-.707a1 1 0 011.414 1.414l-.707.707a1 1 0 01-1.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1z"></path></svg>
+                </button>
+            </div>
+            <button class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden page-section">
+        <div class="absolute inset-0 z-0">
+            <img src="./hero_physical_ai_1781599586918.png" alt="Physical AI Hero" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10 text-center" data-aos="fade-up">
+            <span class="inline-block px-4 py-1 rounded-full glass border border-primary/30 text-primary text-sm font-semibold mb-6">NEXT GENERATION AI</span>
+            <h1 class="text-6xl md:text-8xl font-bold font-display mb-6 tracking-tight">
+                Physical <span class="gradient-text">AI</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed">
+                센서로 세상을 읽고 판단하며, 모터로 세상을 직접 움직이는 AI.<br>
+                단순한 소프트웨어를 넘어 <strong class="text-white">하드웨어와 통합된 지능</strong>이 인류의 일상을 혁신합니다.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#concept" class="px-8 py-4 bg-primary text-dark font-bold rounded-full hover:scale-105 transition-transform neo-glow">기술 탐험하기</a>
+                <a href="#showcase" class="px-8 py-4 glass border border-white/20 rounded-full hover:bg-white/5 transition-all">사례 보기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Concept Section -->
+    <section id="concept" class="py-32 bg-dark/50 page-section">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center mb-20" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold font-display mb-6">What is Physical AI?</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-10"></div>
+                <p class="text-lg text-gray-400 leading-relaxed">
+                    디지털 세계 속 모니터 화면에만 머무르는 기존의 AI(예: 챗봇, 이미지 생성기)와 달리,<br>
+                    <span class="text-white font-bold">센서로 현실을 인식하고 액추에이터를 통해 물리적 세계에 영향력을 행사하는 지능</span>을 말합니다.
+                </p>
+
+                <!-- Closed-Loop Mechanism -->
+                <div class="mt-12 flex flex-col md:flex-row items-center justify-center gap-4 text-sm font-bold">
+                    <div class="glass px-5 py-3 rounded-xl border border-primary/30 text-primary text-center">
+                        <div class="text-2xl mb-1">👁️</div>
+                        인지 (Sensory)<br><span class="font-normal text-gray-400 text-xs">카메라 · LiDAR · 촉각</span>
+                    </div>
+                    <div class="text-gray-500 text-xl hidden md:block">→</div>
+                    <div class="glass px-5 py-3 rounded-xl border border-secondary/30 text-secondary text-center">
+                        <div class="text-2xl mb-1">🧠</div>
+                        판단 (Reasoning)<br><span class="font-normal text-gray-400 text-xs">Foundation Model · 추론</span>
+                    </div>
+                    <div class="text-gray-500 text-xl hidden md:block">→</div>
+                    <div class="glass px-5 py-3 rounded-xl border border-accent/30 text-accent text-center">
+                        <div class="text-2xl mb-1">🦾</div>
+                        행동 (Actuation)<br><span class="font-normal text-gray-400 text-xs">모터 · 관절 · 제어</span>
+                    </div>
+                    <div class="text-gray-500 text-xl hidden md:block">↩</div>
+                    <div class="text-gray-500 text-xs text-center hidden md:block">폐루프<br>(Closed-Loop)</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 mt-12" data-aos="fade-up" data-aos-delay="200">
+                <!-- Digital AI -->
+                <div class="glass p-10 rounded-3xl border border-white/5 relative overflow-hidden group">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all"></div>
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <span class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mr-4 text-blue-400">01</span>
+                        Digital AI
+                    </h3>
+                    <p class="text-gray-400 mb-4">데이터와 정보 중심의 판단. 텍스트, 코드, 이미지를 생성하며 디지털 공간에서만 활동합니다.</p>
+                    <div class="text-xs text-gray-500 border border-white/10 rounded-lg p-3 mb-4">⏱ 응답 지연: <span class="text-blue-400 font-bold">1~2초 허용</span></div>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-sm"><svg class="w-4 h-4 mr-2 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> LLM (ChatGPT), Stable Diffusion</li>
+                        <li class="flex items-center text-sm"><svg class="w-4 h-4 mr-2 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> 정제된 텍스트·이미지 데이터 학습</li>
+                        <li class="flex items-center text-sm"><svg class="w-4 h-4 mr-2 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> 비물리적 결과 도출</li>
+                    </ul>
+                </div>
+                <!-- Physical AI -->
+                <div class="glass p-10 rounded-3xl border border-primary/20 relative overflow-hidden group">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-all"></div>
+                    <h3 class="text-2xl font-bold mb-4 flex items-center gradient-text">
+                        <span class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center mr-4 text-primary">02</span>
+                        Physical AI
+                    </h3>
+                    <p class="text-gray-400 mb-4">멀티모달 공간 데이터(관성·마찰력·중력)를 학습. '두뇌(AI)'가 '육체(하드웨어)'를 얻은 형태입니다.</p>
+                    <div class="text-xs text-gray-500 border border-primary/20 rounded-lg p-3 mb-4">⚡ 응답 지연: <span class="text-primary font-bold">0.001초 이내 실시간 엣지 연산 필수</span></div>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-sm"><svg class="w-4 h-4 mr-2 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> 휴머노이드 로봇</li>
+                        <li class="flex items-center text-sm"><svg class="w-4 h-4 mr-2 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> 자율주행 & 드론</li>
+                        <li class="flex items-center text-sm"><svg class="w-4 h-4 mr-2 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> 실시간 환경 상호작용</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech" class="py-32 page-section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold font-display text-center mb-20" data-aos="fade-up">Core Technology Stack</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Sensory -->
+                <div class="glass rounded-3xl overflow-hidden card-hover transition-all duration-500" data-aos="fade-up">
+                    <img src="./sensory_ai_1781599602619.png" alt="Sensory" class="w-full h-48 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-4 text-primary">인지 (Sensory)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">시각, 촉각, 거리 센서를 통해 현실 세계의 데이터를 고해상도로 수집합니다. LiDAR, Vision AI 등을 포함합니다.</p>
+                    </div>
+                </div>
+                <!-- Reasoning -->
+                <div class="glass rounded-3xl overflow-hidden card-hover transition-all duration-500" data-aos="fade-up" data-aos-delay="100">
+                    <img src="./reasoning_ai_1781599615271.png" alt="Reasoning" class="w-full h-48 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-4 text-secondary">판단 (Reasoning)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">수집된 데이터를 바탕으로 실시간 물리 연산을 수행합니다. 엣지 컴퓨팅과 대규모 기초 모델이 핵심입니다.</p>
+                    </div>
+                </div>
+                <!-- Actuation -->
+                <div class="glass rounded-3xl overflow-hidden card-hover transition-all duration-500" data-aos="fade-up" data-aos-delay="200">
+                    <img src="./actuation_ai_1781599629008.png" alt="Actuation" class="w-full h-48 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-4 text-accent">행동 (Actuation)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">모터와 관절을 제어하여 실제 세계에서 정밀한 동작을 수행합니다. 제어 공학과 기구학의 정점입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase Section -->
+    <section id="showcase" class="py-32 bg-dark/30 page-section">
+        <div class="container mx-auto px-6">
+            <div class="mb-16" data-aos="fade-right">
+                <h2 class="text-4xl md:text-5xl font-bold font-display mb-4">AI Showcase</h2>
+                <p class="text-gray-400">현실을 바꾸는 피지컬 AI의 실제 적용 사례입니다.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="group relative rounded-3xl overflow-hidden" data-aos="zoom-in">
+                    <img src="./humanoid_ai_1781599649544.png" alt="Humanoid" class="w-full h-[500px] object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <h3 class="text-2xl font-bold mb-2">휴머노이드 로봇</h3>
+                        <p class="text-gray-300 text-sm">가사부담 경감부터 산업 현장의 위험 업무 대체까지, 인간을 닮은 AI의 정점.</p>
+                    </div>
+                    <div class="absolute top-6 left-6 px-4 py-1 glass rounded-full text-xs font-bold text-primary">HUMANOID</div>
+                </div>
+                <div class="group relative rounded-3xl overflow-hidden" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="./autonomous_car_ai_1781599660950.png" alt="Autonomous Driving" class="w-full h-[500px] object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <h3 class="text-2xl font-bold mb-2">자율주행 시스템</h3>
+                        <p class="text-gray-300 text-sm">운전을 넘어 이동의 가치를 재정의하는 도로 위의 피지컬 AI.</p>
+                    </div>
+                    <div class="absolute top-6 left-6 px-4 py-1 glass rounded-full text-xs font-bold text-secondary">MOBILITY</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trend Section -->
+    <section id="trend" class="py-32 page-section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold font-display text-center mb-20" data-aos="fade-up">Global Industry Trends</h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Trend Card 1 -->
+                <div onclick="openModal('modal1')" class="glass p-8 rounded-2xl border border-white/5 hover:border-primary/50 transition-all cursor-pointer group" data-aos="fade-up">
+                    <div class="text-primary font-bold text-xs mb-4">NVIDIA</div>
+                    <h4 class="text-lg font-bold mb-4">Project GR00T</h4>
+                    <p class="text-gray-400 text-xs mb-6">휴머노이드를 위한 범용 기초 모델 개발. 로봇 학습 가속화를 선도합니다.</p>
+                    <div class="inline-flex items-center text-primary text-xs font-bold group-hover:underline">
+                        자세히 보기 <svg class="w-3 h-3 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </div>
+                <!-- Trend Card 2 -->
+                <div onclick="openModal('modal2')" class="glass p-8 rounded-2xl border border-white/5 hover:border-secondary/50 transition-all cursor-pointer group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-secondary font-bold text-xs mb-4">TESLA</div>
+                    <h4 class="text-lg font-bold mb-4">Optimus Gen 2</h4>
+                    <p class="text-gray-400 text-xs mb-6">직접 대규모 제조 라인에 투입 가능한 수준의 완성도를 보여줍니다.</p>
+                    <div class="inline-flex items-center text-secondary text-xs font-bold group-hover:underline">
+                        자세히 보기 <svg class="w-3 h-3 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </div>
+                <!-- Trend Card 3 -->
+                <div onclick="openModal('modal3')" class="glass p-8 rounded-2xl border border-white/5 hover:border-accent/50 transition-all cursor-pointer group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-accent font-bold text-xs mb-4">OPENAI</div>
+                    <h4 class="text-lg font-bold mb-4">Figure 01 Collaboration</h4>
+                    <p class="text-gray-400 text-xs mb-6">언어 모델과 로봇 하드웨어의 결합으로 인간과의 대화 및 동작 수행.</p>
+                    <div class="inline-flex items-center text-accent text-xs font-bold group-hover:underline">
+                        자세히 보기 <svg class="w-3 h-3 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </div>
+                <!-- Trend Card 4 -->
+                <div onclick="openModal('modal4')" class="glass p-8 rounded-2xl border border-white/5 hover:border-white/50 transition-all cursor-pointer group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-gray-400 font-bold text-xs mb-4">RESEARCH</div>
+                    <h4 class="text-lg font-bold mb-4">Sim-to-Real Progress</h4>
+                    <p class="text-gray-400 text-xs mb-6">가상 공간의 학습을 현실로 이식하는 기술이 혁명적으로 발전 중입니다.</p>
+                    <div class="inline-flex items-center text-gray-500 text-xs font-bold group-hover:underline">
+                        자세히 보기 <svg class="w-3 h-3 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals (Hidden by default) -->
+    <div id="modal-overlay" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <!-- Modal 1: NVIDIA -->
+        <div id="modal1" class="hidden w-full max-w-3xl glass p-8 md:p-12 rounded-3xl relative transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="text-primary font-bold text-sm mb-2">NVIDIA</div>
+            <h3 class="text-3xl md:text-4xl font-bold mb-2">Project GR00T</h3>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 font-light italic">"휴머노이드 로봇의 대뇌가 될 범용 기초 모델"</p>
+            
+            <div class="space-y-8">
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-3 flex items-center"><span class="w-3 h-3 rounded-full bg-primary mr-3"></span>개요</h4>
+                    <p class="text-gray-400 leading-relaxed">인간이 ChatGPT를 통해 언어를 배우듯, 로봇이 인간의 언어, 영상, 행동 데이터를 멀티모달(Multimodal)로 입력받아 스스로 물리적 움직임을 학습하는 범용 휴머노이드 로봇 파운데이션 모델(Generalist Robot 00 Technology)입니다.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-3 flex items-center"><span class="w-3 h-3 rounded-full bg-primary mr-3"></span>핵심 기술</h4>
+                    <ul class="space-y-3 text-gray-400 ml-6 list-disc marker:text-primary">
+                        <li><strong class="text-gray-300">자연스러운 모방 학습:</strong> 인간의 동작 비디오를 보고 로봇이 가상 공간에서 똑같이 따라 하며 보행 및 도구 조작 능력을 습득합니다.</li>
+                        <li><strong class="text-gray-300">강력한 하드웨어 연계:</strong> NVIDIA의 로봇용 고성능 칩셋(Jetson Thor) 및 로봇 시뮬레이션 플랫폼(Isaac Lab)과 결합되어 연산 속도를 극대화합니다.</li>
+                    </ul>
+                </div>
+                <div class="mt-4 p-4 border-l-4 border-primary bg-primary/5 rounded-r-xl">
+                    <h5 class="text-white font-bold text-sm mb-1 flex items-center">👀 일상 속 실전 예시</h5>
+                    <p class="text-gray-400 text-sm">스마트 홈 환경에서 복잡한 코딩 없이 음성만으로 "집안 정리를 해줘"라고 지시하면, 로봇이 스스로 시각 정보를 분석하고 최적의 방법을 터득해 수행하는 만능 홈 어시스턴트 로봇.</p>
+                </div>
+                <div class="p-5 bg-primary/10 border border-primary/20 rounded-xl mt-6">
+                    <h4 class="font-bold text-primary mb-3 flex items-center">&#9654; 관련 영상 &mdash; NVIDIA Isaac GR00T 테크 데모</h4>
+                    <a href="https://www.youtube.com/watch?v=yvDDpQZliY8" target="_blank" rel="noopener noreferrer" class="yt-card">
+                        <div class="yt-card-play">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <div class="yt-card-info">
+                            <div class="yt-card-title">NVIDIA Isaac GR00T — 공식 테크 데모</div>
+                            <div class="yt-card-sub">youtube.com &rarr; 새 탭에서 열기</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 2: TESLA -->
+        <div id="modal2" class="hidden w-full max-w-3xl glass p-8 md:p-12 rounded-3xl relative transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="text-secondary font-bold text-sm mb-2">TESLA</div>
+            <h3 class="text-3xl md:text-4xl font-bold mb-2">Optimus Gen 2</h3>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 font-light italic">"실제 공장 생산 라인에 투입되는 최초의 휴머노이드"</p>
+            
+            <div class="space-y-8">
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-3 flex items-center"><span class="w-3 h-3 rounded-full bg-secondary mr-3"></span>개요</h4>
+                    <p class="text-gray-400 leading-relaxed">테슬라가 자동차 자율주행(FSD)에서 완성한 신경망 AI 기술을 그대로 로봇의 '육체'에 이식하여, 실제 제조 공장에서 인간 대신 고난도의 반복 작업을 수행하는 것을 목표로 하는 완전 자율형 로봇입니다.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-3 flex items-center"><span class="w-3 h-3 rounded-full bg-secondary mr-3"></span>핵심 기술</h4>
+                    <ul class="space-y-3 text-gray-400 ml-6 list-disc marker:text-secondary">
+                        <li><strong class="text-gray-300">인간급 촉각 센서(Tactile Sensing):</strong> 2세대에서 가장 혁신적으로 발전한 부분으로, 모든 손가락에 정밀 촉각 센서가 탑재되어 계란처럼 깨지기 쉬운 물체도 부수지 않고 정교하게 쥐고 옮길 수 있습니다.</li>
+                        <li><strong class="text-gray-300">자체 하드웨어 최적화:</strong> 테슬라가 직접 설계한 액추에이터(모터)와 센서를 탑재하여 1세대 대비 무게를 10kg 감량하고 보행 속도를 30% 이상 향상시켰습니다.</li>
+                    </ul>
+                </div>
+                <div class="mt-4 p-4 border-l-4 border-secondary bg-secondary/5 rounded-r-xl">
+                    <h5 class="text-white font-bold text-sm mb-1 flex items-center">👀 일상 속 실전 예시</h5>
+                    <p class="text-gray-400 text-sm">위험도가 높은 고온/고압 산업 현장이나, 매일 수만 개의 택배 상자를 정확히 분류 및 적재해야 하는 대형 물류 센터의 완전 무인화 24시간 가동.</p>
+                </div>
+                <div class="p-5 bg-secondary/10 border border-secondary/20 rounded-xl mt-6">
+                    <h4 class="font-bold text-secondary mb-3 flex items-center">&#9654; 관련 영상 &mdash; Tesla Optimus 팩토리 구동 영상</h4>
+                    <a href="https://www.youtube.com/watch?v=tJVZwC0UYnA" target="_blank" rel="noopener noreferrer" class="yt-card">
+                        <div class="yt-card-play">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <div class="yt-card-info">
+                            <div class="yt-card-title">Tesla Optimus Gen 2 — 팩토리 워크 & 액추에이터 데모</div>
+                            <div class="yt-card-sub">youtube.com &rarr; 새 탭에서 열기</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 3: OPENAI -->
+        <div id="modal3" class="hidden w-full max-w-3xl glass p-8 md:p-12 rounded-3xl relative transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="text-accent font-bold text-sm mb-2">OPENAI</div>
+            <h3 class="text-3xl md:text-4xl font-bold mb-2">Figure 01 Collaboration</h3>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 font-light italic">"인간과 대화하고, 상황을 판단하여 행동하는 지능형 로봇"</p>
+            
+            <div class="space-y-8">
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-3 flex items-center"><span class="w-3 h-3 rounded-full bg-accent mr-3"></span>개요</h4>
+                    <p class="text-gray-400 leading-relaxed">로봇 제조사 'Figure'의 하드웨어와 OpenAI의 차세대 멀티모달 시각-언어-행동 모델(VLA)이 결합된 형태입니다. 단순히 정해진 동작을 하는 것이 아니라 인간의 애매한 명령을 이해하고 논리적으로 행동합니다.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-3 flex items-center"><span class="w-3 h-3 rounded-full bg-accent mr-3"></span>핵심 기술</h4>
+                    <ul class="space-y-3 text-gray-400 ml-6 list-disc marker:text-accent">
+                        <li><strong class="text-gray-300">상황적 추론(Reasoning):</strong> 인간이 "배고파"라고 말하면, 눈앞의 사물 중 먹을 수 있는 것(예: 사과)을 판단해 건네주는 고차원적인 인지 능력을 보여줍니다.</li>
+                        <li><strong class="text-gray-300">실시간 언어 피드백:</strong> 자신이 왜 그 행동을 했는지 인간의 언어로 즉각 설명할 수 있으며, 사람이 쓰레기를 버려달라고 하면 쓰레기를 주우면서 동시에 대화를 이어 나갑니다.</li>
+                    </ul>
+                </div>
+                <div class="mt-4 p-4 border-l-4 border-accent bg-accent/5 rounded-r-xl">
+                    <h5 class="text-white font-bold text-sm mb-1 flex items-center">👀 일상 속 실전 예시</h5>
+                    <p class="text-gray-400 text-sm">거실에 커피를 쏟았을 때 "닦을 것 좀 가져다줘" 한 마디면, 상황과 맥락을 파악하고 근처의 휴지나 행주를 찾아내 테이블을 깨끗이 닦아주는 지능형 헬스케어 기반 서비스 로봇.</p>
+                </div>
+                <div class="p-5 bg-accent/10 border border-accent/20 rounded-xl mt-6">
+                    <h4 class="font-bold text-accent mb-3 flex items-center">&#9654; 관련 영상 &mdash; Figure 01 &times; OpenAI 실시간 대화 데모</h4>
+                    <a href="https://www.youtube.com/watch?v=GiKvPJSOUmE" target="_blank" rel="noopener noreferrer" class="yt-card">
+                        <div class="yt-card-play">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <div class="yt-card-info">
+                            <div class="yt-card-title">Figure 01 × OpenAI — 실시간 음성-행동 추론 대화 데모</div>
+                            <div class="yt-card-sub">youtube.com &rarr; 새 탭에서 열기</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 4: RESEARCH -->
+        <div id="modal4" class="hidden w-full max-w-3xl glass p-8 md:p-12 rounded-3xl relative transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="text-gray-400 font-bold text-sm mb-2">RESEARCH</div>
+            <h3 class="text-3xl md:text-4xl font-bold mb-2">Sim-to-Real Progress</h3>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 font-light italic">"가상 세계에서 100년 동안 학습한 인공지능을 단 1초 만에 현실로"</p>
+            
+            <div class="space-y-8">
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-3 flex items-center"><span class="w-3 h-3 rounded-full bg-gray-400 mr-3"></span>개요</h4>
+                    <p class="text-gray-400 leading-relaxed">디지털 트윈(가상 공간) 환경에서 AI를 초고속으로 먼저 완벽하게 학습시킨 뒤, 그 데이터(가중치)를 실제 로봇에 이식하여 고장, 파손, 비용 문제를 해결하는 핵심 연구 분야입니다.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-3 flex items-center"><span class="w-3 h-3 rounded-full bg-gray-400 mr-3"></span>핵심 기술</h4>
+                    <ul class="space-y-3 text-gray-400 ml-6 list-disc marker:text-gray-400">
+                        <li><strong class="text-gray-300">리얼리티 갭(Reality Gap) 극복:</strong> 가상 세계와 현실 세계의 미세한 마찰력, 중력, 바람, 센서 노이즈의 오차를 줄이기 위한 '도메인 무작위화(Domain Randomization)' 기술이 핵심입니다.</li>
+                        <li><strong class="text-gray-300">초고속 병렬 가속:</strong> 가상 공간 속에서는 물리적 시간의 제약이 없으므로, 수만 대의 로봇을 동시에 수억 시간 동안 강화학습(Reinforcement Learning) 시킬 수 있습니다.</li>
+                    </ul>
+                </div>
+                <div class="mt-4 p-4 border-l-4 border-gray-400 bg-white/5 rounded-r-xl">
+                    <h5 class="text-white font-bold text-sm mb-1 flex items-center">👀 일상 속 실전 예시</h5>
+                    <p class="text-gray-400 text-sm">수많은 자율주행 차량이 눈, 비, 공사 구간 등 실제 도로에서 겪을 수 있는 수백만 가지의 돌발 상황을 가상 공간에서 먼저 무한 반복 학습하여, 현실에서의 사고율을 0%에 가깝게 수렴시키는 기술.</p>
+                </div>
+                <div class="p-5 bg-gray-500/10 border border-gray-500/20 rounded-xl mt-6">
+                    <h4 class="font-bold text-gray-300 mb-3 flex items-center">&#9654; 관련 영상 &mdash; NVIDIA Isaac Sim-to-Real 튜토리얼</h4>
+                    <a href="https://www.youtube.com/watch?v=waZ08Z3uimk" target="_blank" rel="noopener noreferrer" class="yt-card">
+                        <div class="yt-card-play">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <div class="yt-card-info">
+                            <div class="yt-card-title">NVIDIA Isaac — 가상 환경 학습 & 현실 이식 튜토리얼</div>
+                            <div class="yt-card-sub">youtube.com &rarr; 새 탭에서 열기</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-20 mt-20 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold font-display gradient-text mb-6">Project PAI</h2>
+            <p class="text-gray-500 mb-10">Exploring the convergence of Intelligence and Physical World.</p>
+            <div class="flex justify-center space-x-6 mb-10">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors">GitHub</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors">Twitter</a>
+            </div>
+            <p class="text-xs text-gray-600">© 2026 Project PAI. All rights reserved. Created for Physical AI Education.</p>
+        </div>
+    </footer>
+
+    <script>
+        // AOS Initialization
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Theme Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        const body = document.body;
+
+        // Set initial state
+        if (localStorage.getItem('color-theme') === 'light' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+            body.classList.add('light-mode');
+            themeToggleDarkIcon.classList.remove('hidden');
+        } else {
+            body.classList.remove('light-mode');
+            themeToggleLightIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            body.classList.toggle('light-mode');
+            const isLight = body.classList.contains('light-mode');
+            
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+            
+            if (isLight) {
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                localStorage.setItem('color-theme', 'dark');
+            }
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'neo-glow');
+                navbar.style.background = body.classList.contains('light-mode') ? 'rgba(255, 255, 255, 0.8)' : 'rgba(5, 10, 21, 0.8)';
+            } else {
+                navbar.classList.remove('py-2', 'neo-glow');
+                navbar.style.background = '';
+            }
+        });
+
+        // Single Page Application (SPA) Logic
+        function handleHashChange() {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            const validSections = ['home', 'concept', 'tech', 'showcase', 'trend'];
+            
+            if (!validSections.includes(hash)) return;
+            
+            // Enable SPA mode if not already
+            document.body.classList.add('spa-mode');
+
+            // Hide all sections, show the required one
+            document.querySelectorAll('section.page-section').forEach(section => {
+                section.classList.remove('active-section');
+            });
+            
+            const targetSection = document.getElementById(hash);
+            if(targetSection) targetSection.classList.add('active-section');
+            
+            // Update active nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active-nav');
+                if (link.getAttribute('href') === '#' + hash) {
+                    link.classList.add('active-nav');
+                }
+            });
+
+            // Need to reset scroll instantly since sections swap
+            window.scrollTo(0, 0);
+            
+            // Refresh AOS animations targeting the new content
+            setTimeout(() => {
+                window.scrollTo(0, 0); // Double-check safety
+                AOS.refreshHard();
+            }, 50);
+        }
+
+        window.addEventListener('hashchange', handleHashChange);
+        window.addEventListener('DOMContentLoaded', handleHashChange);
+
+        // Modal Logic
+        const modalOverlay = document.getElementById('modal-overlay');
+        let currentModal = null;
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            
+            modalOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                modal.classList.remove('opacity-0', 'scale-95');
+            }, 10);
+            
+            currentModal = modal;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            if (!currentModal) return;
+            
+            currentModal.classList.add('opacity-0', 'scale-95');
+            
+            // Stop any playing YouTube iframes inside the modal
+            const iframes = currentModal.querySelectorAll('iframe');
+            iframes.forEach(iframe => {
+                iframe.src = iframe.src; // Reset to stop playback
+            });
+            
+            const modalToHide = currentModal;
+            setTimeout(() => {
+                modalToHide.classList.add('hidden');
+            }, 300);
+            
+            modalOverlay.classList.add('opacity-0', 'pointer-events-none');
+            currentModal = null;
+            document.body.style.overflow = '';
+        }
+
+        if (modalOverlay) {
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) {
+                    closeModal();
+                }
+            });
+        }
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Language Switching Logic
+        function changeLanguage(langCode, label) {
+            const select = document.querySelector('.goog-te-combo');
+            if (select) {
+                select.value = langCode;
+                select.dispatchEvent(new Event('change'));
+                
+                // Update button label visually
+                const btnLabel = document.getElementById('lang-dropdown-btn');
+                if(btnLabel) {
+                    btnLabel.innerHTML = `<svg class="w-4 h-4 mr-2 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>${label}`;
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Translate Service Injection -->
+    <div id="google_translate_element" style="display:none;"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'ko', includedLanguages: 'ko,en,ja,zh-CN', autoDisplay: false}, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
